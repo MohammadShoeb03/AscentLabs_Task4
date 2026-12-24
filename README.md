@@ -28,12 +28,6 @@ A simple menu-driven Java program I built for Ascent Labs Task 4. It records sha
 - Why `Scanner.nextLine()` with parsing is safer than `nextInt()` for console menus.
 - Why `HashMap` iteration order differs from `ArrayList`, and the rounding limits of `double`.
 
-## Future Improvements
-
-- Use `BigDecimal` or integer paise instead of `double` to avoid 1-paisa rounding gaps.
-- Save expenses to a file so data stays after closing the program.
-- Support unequal splits when not everyone joins an expense.
-
 ## How to Run
 
 Open the project folder in CMD or a terminal and run:
