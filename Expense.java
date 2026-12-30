@@ -1,38 +1,25 @@
+
 public class Expense {
 
-    private final String paidBy;
+    private final String memberName;
     private final double amount;
-    private final String item;
+    private final String purpose;
 
-    public Expense(String paidBy, double amount, String item) {
-        if (paidBy == null || paidBy.trim().isEmpty()) {
-            throw new IllegalArgumentException("Payer cannot be empty.");
-        }
-        if (!Double.isFinite(amount) || amount <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than 0.");
-        }
-        if (item == null || item.trim().isEmpty()) {
-            throw new IllegalArgumentException("Item cannot be empty.");
-        }
-
-        this.paidBy = paidBy.trim();
+    public Expense(String memberName, double amount, String purpose) {
+        this.memberName = memberName;
         this.amount = amount;
-        this.item = item.trim();
+        this.purpose = purpose;
     }
 
-    public String getPaidBy() {
-        return paidBy;
+    public String getMemberName() {
+        return memberName;
     }
 
     public double getAmount() {
         return amount;
     }
 
-    public String getItem() {
-        return item;
-    }
-
-    public void show() {
-        System.out.printf("%s - Rs. %.2f (paid by %s)%n", item, amount, paidBy);
+    public String getPurpose() {
+        return purpose;
     }
 }
