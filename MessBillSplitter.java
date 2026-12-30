@@ -118,6 +118,7 @@ public class MessBillSplitter {
 
                     ArrayList<String> debtors = new ArrayList<>();
                     ArrayList<String> creditors = new ArrayList<>();
+                     System.out.println("");
 
                     System.out.printf("Total: Rs. %.2f%n", total);
                     System.out.printf("Per person: Rs. %.2f%n", share);
