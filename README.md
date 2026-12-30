@@ -6,40 +6,42 @@ A simple menu-driven Java program I built for Ascent Labs Task 4. It records sha
 
 - Split the code into 2 files: `Expense.java` and `MessBillSplitter.java`.
 - Stored member names and expenses using `ArrayList`.
-- Tracked each member's total paid amount and net balance using `HashMap`.
-- Built a 5-option console menu to add members, add expenses, view expenses, and show balances.
-- Added input checks for empty/duplicate names, unknown payers, non-numeric input, zero/negative amounts, `NaN`, and `Infinity`.
-- Read all inputs with `sc.nextLine().trim()` and parsed numbers inside `try-catch` blocks.
-- Used `findMember()` for case-insensitive name matching.
-- Printed currency amounts neatly using `printf()` (`Rs. %.2f`).
-- Generated a net settle-up list showing who pays whom, handling cases like no members, no expenses, 1 member, or all settled.
+- Used `HashMap` to track each member's total paid amount and net balance.
+- Created a 4-option console menu to add members, add expenses, show balances, and exit.
+- Added input checks for empty and duplicate names, unknown payers, invalid numeric input, zero and negative amounts, `NaN`, and `Infinity`.
+- Used `sc.nextLine()` to read input and `try-catch` blocks to handle invalid numeric input.
+- Used `private final` fields and getters in the `Expense` class.
+- Printed total expenses and per-person share using `printf()`.
+- Calculated net balances and displayed who needs to pay whom.
 
 ## Problems I Faced
 
-- Initially, I only checked `amount <= 0`, which still allowed `NaN` and `Infinity`. I later added `!Double.isFinite(amount)` in both `Expense` and `main()`, plus null/empty checks in `Expense`.
-- `HashMap` (`balance.keySet()`) does not guarantee order, so I looped over the `members` `ArrayList` instead during settle-up to keep the output order consistent.
-- Instead of settling each bill separately (which creates extra small transfers), I used net balance so payments happen directly in fewer steps.
-- `double` division leaves tiny decimal remainders, so I used a `0.01` tolerance when comparing balances.
+- I faced issues with invalid amount inputs and fixed them using `try-catch` and `Double.isFinite()`.
+- I learned that `HashMap` does not guarantee a fixed iteration order, so I used the `members` ArrayList while calculating balances.
+- I used net balance instead of settling every expense separately to calculate payments between members.
+- I used a `0.01` tolerance to handle small decimal differences during settlement.
 
 ## What I Learned
 
-- How `ArrayList` and `HashMap` work together for tracking and totaling expenses by name.
-- How net balance (`paid - share`) and a `while` loop with `Math.min()` match givers with receivers.
-- Why `Scanner.nextLine()` with parsing is safer than `nextInt()` for console menus.
-- Why `HashMap` iteration order differs from `ArrayList`, and the rounding limits of `double`.
+- How `ArrayList` and `HashMap` work together to manage expenses.
+- How to calculate total expenses and equal shares.
+- How net balance (`paid - share`) determines who owes money and who receives money.
+- How `Math.min()` helps calculate settlement payments.
+- How to handle invalid user input using `Scanner` and `try-catch`.
+- How `private final` fields and getters work in Java OOP.
 
 ## How to Run
 
 Open the project folder in CMD or a terminal and run:
 
 ```bash
-javac *.java
+javac Expense.java MessBillSplitter.java
 java MessBillSplitter
 ```
 
 ## Technologies Used
 
-- Java (JDK)
+- Java 
 - Collections Framework (`ArrayList`, `HashMap`)
 - `Scanner` and `try-catch` Exception Handling
 - OOP (Encapsulation)
