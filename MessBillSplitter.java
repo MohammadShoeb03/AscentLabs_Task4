@@ -106,18 +106,18 @@ public class MessBillSplitter {
                     }
 
                     for (Expense e : expenses) {
-                        total += e.amount;
+                        total += e.getAmount();
 
-                        double oldAmount = balances.get(e.memberName);
+                        double oldAmount = balances.get(e.getMemberName());
 
-                        balances.put(e.memberName, oldAmount + e.amount);
+                        balances.put(e.getMemberName(),
+                                oldAmount + e.getAmount());
                     }
 
                     double share = total / members.size();
 
                     ArrayList<String> debtors = new ArrayList<>();
                     ArrayList<String> creditors = new ArrayList<>();
-                    System.out.println("");
 
                     System.out.printf("Total: Rs. %.2f%n", total);
                     System.out.printf("Per person: Rs. %.2f%n", share);
@@ -155,8 +155,11 @@ public class MessBillSplitter {
                         System.out.printf("%s pays %s Rs. %.2f%n",
                                 debtor, creditor, payment);
 
-                        balances.put(debtor, balances.get(debtor) + payment);
-                        balances.put(creditor, balances.get(creditor) - payment);
+                        balances.put(debtor,
+                                balances.get(debtor) + payment);
+
+                        balances.put(creditor,
+                                balances.get(creditor) - payment);
 
                         if (Math.abs(balances.get(debtor)) < 0.01) {
                             i++;
@@ -169,7 +172,7 @@ public class MessBillSplitter {
                     break;
 
                 case 4:
-                    System.out.println("Thank you!");
+                    System.out.println("Thank you for using Mess Bill Splitter");
                     sc.close();
                     return;
 
